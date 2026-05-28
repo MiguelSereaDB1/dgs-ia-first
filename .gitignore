@@ -1,0 +1,44 @@
+# Ferramentas locais de IA
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.python-version
+.venv/
+venv/
+env/
+
+# Build / distribuição
+build/
+dist/
+*.egg-info/
+
+# Testes / cobertura
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Lint / type check
+.mypy_cache/
+.ruff_cache/
+.pyre/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code / sistema
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs e arquivos locais
+*.log
+*.tmp
+*.swp
+
+# Banco vetorial / dados locais gerados
+cenario_1/exercicio_1.3/chroma_db/
