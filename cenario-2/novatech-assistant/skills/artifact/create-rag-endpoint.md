@@ -47,10 +47,11 @@ import { ValidationError } from "../../shared/errors.js";
 
 // Schema: adaptar campos ao contrato do endpoint.
 // Regra: toda string de entrada deve ter .trim().min(1) para rejeitar strings de espaços.
+// Regra: encerrar com .strict() para rejeitar campos não declarados (lição do bug P2 da T-001).
 const <Nome>InputSchema = z.object({
   query: z.string().trim().min(1).max(2000),
   sessionId: z.string().uuid().optional(),
-});
+}).strict();
 
 export type <Nome>Input = z.infer<typeof <Nome>InputSchema>;
 
@@ -197,6 +198,18 @@ describe("validate<Nome>Input", () => {
   const topChunks = chunks.filter((c) => c.score >= 0.75);
   ```
 
+- Usar `z.object({...})` sem `.strict()` no schema de validação.
+  Problema neste projeto: sem `.strict()`, o Zod usa o modo permissivo padrão e payloads com campos
+  não declarados (ex.: `{ query: "ok", internalFlag: true }`) passam silenciosamente na validação —
+  exatamente o bug P2 da T-001. Campos extras podem mascarar erros de contrato ou injetar dados não esperados.
+  Como evitar: sempre encerrar o schema com `.strict()` para gerar `ZodError` (`unrecognized_keys`) em campos extras.
+  ❌ DON'T
+  ```typescript
+  const <Nome>InputSchema = z.object({
+    query: z.string().trim().min(1).max(2000),
+  }); // sem .strict() — campos extras passam silenciosamente
+  ```
+
 - Não citar a fonte do chunk na resposta.
   Problema neste projeto: viola guardrail obrigatório do AGENTS.md ("Sempre citar a fonte do chunk
   na resposta") e impede o usuário de verificar se a resposta vem de PROC-042v1 ou v2.
@@ -211,6 +224,7 @@ describe("validate<Nome>Input", () => {
 
 - [ ] `validator.ts` usa `safeParse` e lança `ValidationError` com `ZodIssue[]`.
 - [ ] Toda string de entrada tem `.trim().min(1)` para rejeitar strings de espaços (lição do bug T-001).
+- [ ] Schema usa `.strict()` para rejeitar campos não declarados (lição do bug P2 da T-001).
 - [ ] Handler filtra chunks com `score >= 0.75` (ADR-0002).
 - [ ] Handler limita a 5 chunks máximo após ordenação por score decrescente (ADR-0002).
 - [ ] Resposta inclui `source: topChunks[0].id` (guardrail AGENTS.md + ADR-0003).

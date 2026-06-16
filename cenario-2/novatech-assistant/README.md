@@ -9,7 +9,7 @@
 - A estrutura de diretórios do projeto (espelha o Anexo C), com arquivos **vazios/stub** que os exercícios vão preencher (AGENTS.md, specs, skills, prompts, código).
 - `docs/novatech/` — os 5 documentos de negócio da NovaTech (Anexo A). É a fonte que o **filesystem MCP server** expõe no lugar do Confluence.
 - `data/retrieval-corpus/` — os chunks de referência (Anexo B). É a fonte que o **filesystem MCP server** expõe no lugar do Azure AI Search.
-- `.mcp/mcp.json` — configuração MCP aplicada para Windows, com separação de escopo por server.
+- `.mcp.json` (raiz) — configuração MCP canônica aplicada para Windows, com separação de escopo por server. `.mcp/mcp.example.json` é um exemplo/variante Windows (`npx.cmd`).
 
 ## Setup (uma vez)
 
@@ -34,7 +34,7 @@ Invocação típica no Windows:
 - `filesystem-rw`, `filesystem-ro`, `memory` e `everything` via `npx.cmd -y @modelcontextprotocol/server-...`
 - `git` via `uvx mcp-server-git --repository .`
 
-Fonte de verdade do projeto: `.mcp/mcp.json`.
+Fonte de verdade do projeto: `.mcp.json` (raiz). `.mcp/mcp.example.json` documenta a variante Windows (`npx.cmd`).
 Se o cliente Claude exigir arquivo proprio, usar espelhamento em `.claude/settings.json`.
 
 ## O que NÃO é necessário

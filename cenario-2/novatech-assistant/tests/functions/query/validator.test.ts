@@ -54,4 +54,9 @@ describe("validateQueryInput", () => {
 
     expect(() => validateQueryInput(rawInput)).toThrowError(ValidationError);
   });
+
+  it("throws ValidationError when an unknown field is present", () => {
+    expect(() => validateQueryInput({ query: "ok", internalFlag: true }))
+      .toThrowError(ValidationError);
+  });
 });

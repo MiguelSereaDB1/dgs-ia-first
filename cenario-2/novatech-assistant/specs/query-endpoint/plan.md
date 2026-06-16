@@ -2,7 +2,7 @@
 
 **Data:** 2026-06-11
 **Status:** Aprovado
-**Desvio documentado:** `requirements.md` está vazio; este plano é derivado diretamente das ADRs fechadas (ADR-0001 a 0004) e do stub do handler. Em um processo SDD ideal, o PS preencheria `requirements.md` antes desta fase.
+**Desvio documentado (resolvido):** este plano foi originalmente derivado direto das ADRs fechadas (ADR-0001 a 0004) e do stub do handler porque `requirements.md` estava vazio na época. O `requirements.md` foi preenchido a posteriori (2026-06-16), via skill `spec-template`, com CAs rastreáveis a este plano e às ADRs — fechando a cadeia SDD (requirements → plan → tasks → código). A ordem ideal continua sendo PS preencher `requirements.md` antes desta fase.
 
 ---
 

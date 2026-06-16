@@ -5,7 +5,7 @@ Status: aplicado (parcial, com pendencia de validacao no painel MCP do VS Code)
 
 ## Diagnostico rapido
 
-- Arquivo de configuracao presente: .mcp/mcp.json
+- Arquivo de configuracao presente: .mcp.json (raiz; fonte canonica). .mcp/mcp.example.json e exemplo/variante Windows (npx.cmd).
 - Servidores configurados: filesystem-rw, filesystem-ro, git, memory, everything
 - Binarios locais disponiveis: npx e uvx
 - Validacao de inicializacao local concluida:
@@ -18,15 +18,12 @@ Conclusao: os servidores MCP estao executaveis localmente. O bloqueio atual e de
 
 ## Objetivo
 
-Permitir que o agente no VS Code use os MCP servers definidos em .mcp/mcp.json durante sessoes de desenvolvimento.
+Permitir que o agente no VS Code use os MCP servers definidos em .mcp.json (raiz) durante sessoes de desenvolvimento.
 
 ## Execucao realizada em 2026-06-11
 
-- Fonte de verdade mantida em .mcp/mcp.json.
-- Compatibilidade Windows padronizada:
-  - filesystem-rw e filesystem-ro via npx.cmd.
-  - memory e everything migrados de cmd /c npx para npx.cmd.
-  - git migrado de cmd /c uvx para uvx direto com mcp-server-git --repository .
+- Fonte de verdade mantida em .mcp.json (raiz).
+- Compatibilidade Windows: a config canonica .mcp.json (raiz) usa cmd /c npx (variante evidenciada como funcional). A variante npx.cmd esta documentada em .mcp/mcp.example.json para clientes que prefiram esse comando.
 - Espelhamento opcional para cliente Claude aplicado em .claude/settings.json.
 - Escopo minimo e seguranca preservados:
   - filesystem-rw: src, specs, skills, prompts.
@@ -36,20 +33,20 @@ Permitir que o agente no VS Code use os MCP servers definidos em .mcp/mcp.json d
 
 ## Pendencia manual (cliente VS Code)
 
-- Abrir o painel de MCP no VS Code e carregar .mcp/mcp.json como configuracao do workspace.
+- Abrir o painel de MCP no VS Code e carregar .mcp.json (raiz) como configuracao do workspace.
 - Confirmar status conectado para os servidores obrigatorios (filesystem-rw, filesystem-ro, git, memory).
 - Executar ao menos um tool call por servidor no painel e anexar screenshot adicional, se necessario.
 
 ## Plano de execucao
 
 1. Padronizar arquivo de entrada MCP por cliente
-- Manter .mcp/mcp.json como fonte da verdade do projeto.
+- Manter .mcp.json (raiz) como fonte da verdade do projeto.
 - Opcional: duplicar para .claude/settings.json apenas se o cliente Claude exigir este caminho.
 
 2. Verificar descoberta de MCP no VS Code
 - Abrir o painel de MCP no VS Code (gerenciador de servidores MCP da extensao em uso).
 - Confirmar se ha opcao de carregar configuracao a partir do workspace.
-- Selecionar o arquivo .mcp/mcp.json.
+- Selecionar o arquivo .mcp.json (raiz).
 
 3. Ajustar comandos para compatibilidade Windows
 - Se houver falha de spawn no cliente, trocar para comando explicito npx.cmd em vez de cmd /c npx.

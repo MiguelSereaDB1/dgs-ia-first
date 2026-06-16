@@ -21,7 +21,12 @@ export async function queryHandler(request: QueryHttpRequest): Promise<QueryHttp
   logger.info({ event: "query.request.received" }, "query request received");
 
   try {
-    const rawBody = await request.json();
+    let rawBody: unknown;
+    try {
+      rawBody = await request.json();
+    } catch {
+      throw new ValidationError("Corpo da requisição não é JSON válido", []);
+    }
     validateQueryInput(rawBody);
   } catch (error: unknown) {
     if (error instanceof ValidationError) {

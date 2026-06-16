@@ -73,7 +73,7 @@ Este documento mapeia as 5 necessidades do projeto para os servers MCP correspon
 - **Resources expostos:** recursos de exemplo com diferentes MIME types (texto, binário, URI templates)
 - **Prompts expostos:** templates de prompt de exemplo (prompt simples, prompt com args, prompt multi-turn)
 - **Quem consome:** equipe de desenvolvimento durante onboarding (aprendizado das primitivas MCP)
-- **Escopo justificado:** **não operacional** — incluído exclusivamente para demonstrar que MCP suporta as três primitivas (tools, resources, prompts) em um único server. Pode ser removido do `.mcp/mcp.json` de produção sem impacto funcional.
+- **Escopo justificado:** **não operacional** — incluído exclusivamente para demonstrar que MCP suporta as três primitivas (tools, resources, prompts) em um único server. Pode ser removido do `.mcp.json` de produção sem impacto funcional.
 
 ---
 
@@ -116,7 +116,7 @@ Em síntese:
 
 ## Riscos Identificados
 
-1. **`filesystem-rw` pode expor `.env` se adicionado inadvertidamente:** Se um dev adicionar `./` ou `./.env` aos paths do server rw, secrets de ambiente seriam acessíveis ao agente. Mitigação: revisar o `.mcp/mcp.json` em code review; adicionar `.env` ao `.gitignore` do server config.
+1. **`filesystem-rw` pode expor `.env` se adicionado inadvertidamente:** Se um dev adicionar `./` ou `./.env` aos paths do server rw, secrets de ambiente seriam acessíveis ao agente. Mitigação: revisar o `.mcp.json` em code review; adicionar `.env` ao `.gitignore` do server config.
 
 2. **`memory` server sem autenticação:** Qualquer processo local pode ler/escrever o grafo de conhecimento. Em ambiente de dev individual isso é aceitável, mas em ambiente compartilhado (CI, pair programming remoto) representa risco de contaminação de memória. Mitigação: não usar `memory` em pipelines CI; documentar que o grafo é pessoal e não versionado.
 
